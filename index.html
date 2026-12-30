@@ -48,7 +48,7 @@ html{background:var(--deep);-webkit-text-size-adjust:100%}
 .hero p{margin:10px 0 18px;max-width:30em}
 #fresh{position:absolute;z-index:2;top:20px;right:max(16px,4vw);display:flex;align-items:center;gap:6px;background:var(--deep);border:2px solid #ffffff80;border-radius:999px;padding:6px 14px 6px 10px;font-size:15px}#fresh svg{width:22px}#fresh.go2 svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:559px){.hero h1{max-width:calc(100% - 108px)}}@media(max-width:400px){.hero h1{font-size:31px}}
 .pno{background:var(--deep);padding:20px 0 26px}.pno h2{font-size:26px}.pno p{margin:4px 0 14px}#pno{display:grid;gap:14px 18px;touch-action:none;user-select:none;-webkit-user-select:none}@media(min-width:760px){#pno{grid-template-columns:repeat(2,minmax(0,1fr))}}#pno figure{margin:0}#pno figcaption{font-size:15px;margin-bottom:6px}.man{display:flex;position:relative;height:clamp(120px,18vw,170px);background:#1a0a3a;border-radius:10px 10px 16px 16px;padding:12px 8px 10px;gap:3px}.man>div{flex:1;position:relative;display:flex}.man button{min-height:0;flex:1;background:#fff;color:#24123f;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;font-size:15px;touch-action:none}.man .bl{position:absolute;z-index:1;right:-31%;top:0;width:60%;height:60%;background:#24123f;border:2px solid #1a0a3a;border-radius:0 0 6px 6px}.man button.dn{background:var(--coral)}
-.hall{background:var(--paper);color:var(--ink);color-scheme:light;padding:24px 0 30px}.hall h2{font-size:28px}.hall p{margin:4px 0 14px;max-width:65ch}.pcs,.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.hall button{border:2px solid var(--sea);color:#5a2fb8;border-radius:999px;padding:8px 16px;font-size:16px}.hall button[aria-pressed=true]{background:var(--sea);color:#fff}.hall .go{background:var(--coral);border-color:var(--coral);color:#2b0a02;padding:10px 28px;font-size:18px}.ctl span{align-self:center;margin-left:6px;font-size:15px}#score{border-top:2px solid var(--mint);padding-top:8px;min-height:180px;max-height:min(70vh,620px);overflow:auto}#score svg{display:block}#score .now{fill:#e0492a;stroke:#e0492a}
+.chs{background:#7c4fe0;padding:24px 0 28px}.chs h2{font-size:28px}.chs p{margin:4px 0 14px;max-width:60ch}.chs .top{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.chs .top>svg{width:130px;flex:none}.chs .top>div{flex:1 1 260px}.chs .stars{justify-content:flex-start;margin:10px 0 0}#moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}#moves div{background:var(--paper);color:var(--ink);border-radius:18px;padding:10px 12px;font-size:15px;line-height:1.35}#moves svg{width:46px;display:block}#moves b{font:700 20px/1.2 "Baloo 2",Lexend,sans-serif;display:block}
 .crew{background:var(--mint);color:var(--ink);padding:18px 0 20px}.crew h2{font-size:26px;margin-bottom:12px}#crew{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:14px 8px;text-align:center}#crew svg{width:min(100%,104px);display:block;margin:0 auto 6px}#crew b{display:block;font:700 20px/1.1 "Baloo 2",Lexend,sans-serif}#crew span{font-size:14px;line-height:1.2;display:block}@media(max-width:860px){#crew{grid-template-columns:repeat(3,minmax(0,1fr))}#crew svg{width:78px}}@media(min-width:560px) and (max-width:860px){#crew{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .grade{padding:26px 0 10px}.grade h2{font-size:28px}.grade p{margin:2px 0 14px;color:var(--mint)}
 .stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
@@ -85,18 +85,15 @@ details{background:var(--deep);margin-top:30px;padding:20px 0 34px}summary{curso
 <div class="wrap"><button id="fresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path d="M20.500 2.500v6.500H14z" fill="currentColor"/></svg><span id="freshT" role="status">Refresh</span></button><h1>Captain Felix's star shuttle</h1><p>We are part of the universe. Learn, help, and thrive together, all the way from Kennedy Space Center to a faraway galaxy.</p><button class="go" id="cont">Start daily practice</button><div class="week" id="week" role="img"></div></div>
 </section>
 <section class="crew"><div class="wrap"><h2>Meet the crew</h2><div id="crew"></div></div></section>
+<section class="chs"><div class="wrap"><div class="top" id="chsT"></div><div id="moves"></div></div></section>
 <section class="pno"><div class="wrap"><h2>The star piano</h2><p>Two keyboards, one for each hand.</p><div id="pno" role="group" aria-label="Piano keys"></div></div></section>
-<section class="hall"><div class="wrap"><h2>Concert hall</h2><p>Pieces for both hands, with the full score. Watch the notes light up, or slow it down and hear one hand at a time.</p>
-<div class="pcs" id="pcs" role="group" aria-label="Pieces"></div>
-<div class="ctl"><button class="go" id="hplay">Play</button><button data-h="hand" data-x="both" aria-pressed="true">Both hands</button><button data-h="hand" data-x="0" aria-pressed="false">Right hand</button><button data-h="hand" data-x="1" aria-pressed="false">Left hand</button><span>Speed</span><button data-h="sp" data-x="0.5" aria-pressed="false">Slow</button><button data-h="sp" data-x="0.75" aria-pressed="false">Medium</button><button data-h="sp" data-x="1" aria-pressed="true">Full</button></div>
-<p id="hmsg" role="status"></p><div id="score" tabindex="0" aria-label="Sheet music"><div id="sheet"></div></div></div></section>
 <div class="wrap" id="grades"></div>
 <details><summary class="wrap">For grown-ups: progress and settings</summary>
 <div class="wrap" id="gate"><p id="gateT"></p><div id="pin" role="img" aria-label="PIN"><i></i><i></i><i></i><i></i></div><div id="pad" role="group" aria-label="PIN keypad"></div>
 <p id="gateM" role="status"></p><button class="plain" id="forgot">Forgot PIN</button>
 <form id="adult" hidden><label for="sum" id="sumT"></label><input id="sum" inputmode="numeric" autocomplete="off"><button class="plain">Check</button></form></div>
 <div class="wrap" id="grown" hidden><div class="seg"><button data-l="lock">Lock now</button><button data-l="new">Change PIN</button></div>
-<p><b>What it teaches.</b> Every ten questions are eight math and two science. The Grade 3 to 5 missions are stories about teamwork, courage, friendship, honesty, solving disagreements, rescue, discovery, loyalty, integrity, curiosity, convincing with reasons, saving, and caring for the universe we share.</p>
+<p><b>What it teaches.</b> Every ten questions are eight math, one of them on a chess board, and two science. The Chess station adds puzzles that practice looking carefully, planning ahead and being a good sport. The Grade 3 to 5 missions are stories about teamwork, courage, friendship, honesty, solving disagreements, rescue, discovery, loyalty, integrity, curiosity, convincing with reasons, saving, and caring for the universe we share.</p>
 <p>Each bar shows how often the first try was right. Around 80% or higher is a good sign to move on. A skill counts as learned after 8 of the last 10 first tries are right, and daily practice then moves on to the next one while mixing in review.</p>
 <p><b>Daily practice length</b></p><div class="seg" id="goal"></div><p><b>Daily practice starts at</b></p><div class="seg" id="from"></div>
 <div id="prog"></div>
@@ -124,7 +121,9 @@ details{background:var(--deep);margin-top:30px;padding:20px 0 34px}summary{curso
 .opt{background:#efe6ff;border-radius:18px;min-height:68px;font:700 28px/1 "Baloo 2",Lexend,sans-serif;box-shadow:0 4px 0 #cbb5f5;color:var(--ink)}
 .opt.no{background:#eceff0;box-shadow:none;color:#5c6d75;text-decoration:line-through}.opt.yes{background:#33c48d;box-shadow:0 4px 0 #1c8d62}
 .opt:disabled{cursor:default}
-.words{grid-template-columns:1fr}.words .opt{font-size:22px;min-height:58px;padding:10px 14px}.sci{display:inline-block;background:var(--mint);border-radius:999px;padding:2px 12px;font-size:15px;font-weight:600}.theme{font-weight:600;color:#5a2fb8;margin:0 0 6px}.tools{display:flex;gap:10px;flex-wrap:wrap}.tools button{border:2px solid var(--sea);color:#5a2fb8;border-radius:999px;padding:8px 18px;font-size:16px}
+.words{grid-template-columns:1fr}.words .opt{font-size:22px;min-height:58px;padding:10px 14px}.sci{display:inline-block;background:var(--mint);border-radius:999px;padding:2px 12px;font-size:15px;font-weight:600}.theme{font-weight:600;color:#5a2fb8;margin:0 0 6px}.cb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,380px);aspect-ratio:1;border:5px solid var(--ink);border-radius:10px;overflow:hidden}.cb .sq{position:relative;display:block;aspect-ratio:1;min-height:0;padding:0;border-radius:0;background:#f1e9ff}.cb .dk{background:#b59af0}.cb .sq>svg{position:absolute;inset:5%;width:90%;height:90%}.cb i{position:absolute;font:600 11px/1 Lexend,sans-serif;color:#3a1d78;z-index:1}.cb .rk{left:2px;top:2px}.cb .fl{right:2px;bottom:1px}.cb .frm{box-shadow:inset 0 0 0 4px var(--coral)}.cb .glow{background:#ffd34d}.cb .dot::after{content:"";position:absolute;inset:32%;border-radius:50%;background:var(--coral)}.cb .ok{background:#33c48d}.cb .bad{background:#f3a08c}.cb button.sq:focus-visible{outline-offset:-4px;z-index:2}
+.cb.sm{width:min(100%,272px)}@media(min-width:620px) and (min-height:560px){.cb.sm{width:340px}}@media(min-width:560px) and (min-aspect-ratio:11/10){.cb,.cb.sm{width:min(100%,max(230px,54vh))}}
+.prow{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center}.prow span{width:54px;text-align:center}.prow svg{display:block;width:54px}.prow b{font:700 22px/1 "Baloo 2",Lexend,sans-serif}.tools{display:flex;gap:10px;flex-wrap:wrap}.tools button{border:2px solid var(--sea);color:#5a2fb8;border-radius:999px;padding:8px 18px;font-size:16px}
 .note{margin:14px 0;padding:14px 16px;border-radius:18px;background:#fff0ea}.note.good{background:#efe6ff}.note p{margin:0 0 8px}.note p:last-of-type{margin-bottom:0}.note .go{margin-top:12px}
 .vis{margin:14px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
 .vis svg{max-width:100%}
@@ -185,6 +184,105 @@ const box=(w,d,h)=>{const u=24,k=11,X=(x,z)=>16+x*u+z*k,Y=(y,z)=>14+d*k+(h-y)*u-
 const column=(x,y)=>{const f=n=>{const t=String(n).padStart(3,'0');return[t[0],'.',t[1],t[2]]};return`<div class="col"><i></i><i>ones</i><i></i><i>tenths</i><i>hundredths</i><b></b>${f(x).map(c=>`<b>${c}</b>`).join('')}<b>+</b>${f(y).map((c,i)=>`<b class="${i===3?'z':''}">${c}</b>`).join('')}</div>`};
 
 const place3=(x,y,op)=>`<div class="col p3"><i></i><i>hundreds</i><i>tens</i><i>ones</i><b></b>${[...String(x)].map(c=>`<b>${c}</b>`).join('')}<b>${op}</b>${[...String(y)].map(c=>`<b>${c}</b>`).join('')}</div>`;
+
+/* ---------- chess ---------- */
+/* original piece drawings; capital letters are white, small letters are dark */
+const PC={p:'<circle cx="22" cy="14" r="7"/><path d="M15 35q6-6 4-14h6q-2 8 4 14z"/><path d="M11 35h22v5H11z"/>',
+r:'<path d="M12 8h5v4h3V8h4v4h3V8h5v9l-4 3 1 14H15l1-14-4-3z"/><path d="M10 34h24v6H10z"/>',
+b:'<circle cx="22" cy="7" r="3"/><path d="M22 10q11 10 5 19H17q-6-9 5-19"/><path d="M22 15v8M18.500 19h7" fill="none"/><path d="M15 29h14l2 6H13z"/><path d="M10 35h24v5H10z"/>',
+n:'<path d="M14 35q-1-9 7-14-5 1-8 4l-4-3 7-10 1-6 5 4q11 2 11 16 0 5-1 9z"/><circle cx="19" cy="14" r="1.300"/><path d="M10 35h24v5H10z"/>',
+q:'<path d="M9 14l6 8 1-12 6 10 6-10 1 12 6-8-4 20H13z"/><circle cx="9" cy="12" r="2.500"/><circle cx="16" cy="8" r="2.500"/><circle cx="28" cy="8" r="2.500"/><circle cx="35" cy="12" r="2.500"/><path d="M11 34h22v6H11z"/>',
+k:'<path d="M22 3v10M18 7h8" stroke-width="3" fill="none"/><path d="M22 13q-15-5-13 7 1 6 6 13h14q5-7 6-13 2-12-13-7"/><path d="M22 14v18" fill="none"/><path d="M11 34h22v6H11z"/>'};
+const pc=x=>{const w=x<'a';return`<svg viewBox="0 0 44 44" aria-hidden="true"><g fill="${w?'#fffaf0':'#3a1d78'}" stroke="${w?'#24123f':'#f3ebff'}" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round">${PC[x.toLowerCase()]}</g></svg>`};
+const PN={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'},PV={p:1,n:3,b:3,r:5,q:9};
+const chessBoard=(q,over)=>{const good=over&&q.tap||[],marks=q.star||q.ty==='coord'?q.m||[]:over||q.ty==='board'?q.m||[]:cur&&cur.hint?q.m||[]:[];let o='';
+ for(let y=8;y>0;y--)for(let x=0;x<8;x++){const f='abcdefgh'[x]+y,p=good.length&&q.frm?(f===q.frm?null:good.includes(f)?q.b[q.frm]:q.b[f]):q.b[f],c=['sq',(x+y)%2?'dk':'',f===q.frm?'frm':'',good.includes(f)?'ok':'',cur&&cur.tried.includes(f)&&!good.includes(f)?'bad':'',marks.includes(f)?(q.star?'star':q.ty==='count'?'dot':'glow'):''].join(' '),
+  lab=(x===0?`<i class="rk">${y}</i>`:'')+(y===1?`<i class="fl">${f[0]}</i>`:'')+(p?pc(p):'')+(marks.includes(f)&&q.star?STAR(true):'');
+  o+=q.tap&&!over?`<button class="${c}" data-sq="${f}" aria-label="${f}${p?', '+(p<'a'?'white ':'dark ')+PN[p.toLowerCase()]:''}">${lab}</button>`:`<span class="${c}">${lab}</span>`}
+ return`<div class="cb ${q.tap?'':'sm'}" ${q.tap&&!over?'role="group" aria-label="Chess board"':'role="img" aria-label="Chess board"'}>${o}</div>`};
+const pieceRow=t=>`<div class="prow">${[...t].map(x=>`<span>${pc(x.toUpperCase())}<b>${PV[x]}</b></span>`).join('')}</div>`;
+const chessVis=(q,over)=>q.row?pieceRow(q.row):q.b?chessBoard(q,over):'';
+/* every board was checked with a chess program: each puzzle has exactly one right square */
+const CQ=[
+{"ty":"val","t":"Felix captures a rook and a bishop.|How many points is that?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Add them up.","s":"5 + 3 = 8","ans":"8","w":["9","7","10"],"row":"rb"},
+{"ty":"val","t":"Dot the dolphin captures a queen and 2 pawns.|How many points is that?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Add them up.","s":"9 + 2 = 11","ans":"11","w":["12","10","13"],"row":"qpp"},
+{"ty":"val","t":"Kai the killer whale captures 2 rooks and a knight.|How many points is that?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Add them up.","s":"10 + 3 = 13","ans":"13","w":["14","12","15"],"row":"rrn"},
+{"ty":"val","t":"Ollie the otter captures 2 bishops and 3 pawns.|How many points is that?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Add them up.","s":"6 + 3 = 9","ans":"9","w":["10","8","11"],"row":"bbppp"},
+{"ty":"val","t":"Bolt captures a queen, a rook, and a knight.|How many points is that?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Add them up.","s":"9 + 5 + 3 = 17","ans":"17","w":["18","16","19"],"row":"qrn"},
+{"ty":"val","t":"Pip captures 4 pawns and a knight.|How many points is that?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Add them up.","s":"4 + 3 = 7","ans":"7","w":["8","6","9"],"row":"ppppn"},
+{"ty":"val","t":"Felix captures 2 rooks and 2 bishops.|How many points is that?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Add them up.","s":"10 + 6 = 16","ans":"16","w":["17","15","18"],"row":"rrbb"},
+{"ty":"val","t":"Slimebeard captures a queen, a bishop, and 4 pawns.|How many points is that?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Add them up.","s":"9 + 3 + 4 = 16","ans":"16","w":["17","15","18"],"row":"qbpppp"},
+{"ty":"trade","t":"Felix gives up a knight and wins a rook.|How many points is he ahead?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Find the difference.","s":"5 − 3 = 2","ans":"2","w":["3","1","4"],"row":"nr"},
+{"ty":"trade","t":"Felix gives up a rook and wins a queen.|How many points is he ahead?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Find the difference.","s":"9 − 5 = 4","ans":"4","w":["5","3","6"],"row":"rq"},
+{"ty":"trade","t":"Felix gives up a bishop and wins a queen.|How many points is he ahead?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Find the difference.","s":"9 − 3 = 6","ans":"6","w":["7","5","8"],"row":"bq"},
+{"ty":"trade","t":"Felix gives up a pawn and wins a knight.|How many points is he ahead?","h":"Pawn 1, knight 3, bishop 3, rook 5, queen 9. Find the difference.","s":"3 − 1 = 2","ans":"2","w":["3","1","4"],"row":"pn"},
+{"ty":"trade","t":"A queen is worth 9 points, and a pawn is worth 1.|How many pawns equal one queen?","h":"Count pawns until you reach 9 points.","s":"9 ÷ 1 = 9","ans":"9","w":["10","8","11"],"row":"qp"},
+{"ty":"trade","t":"A bishop is worth 3 points.|How many bishops equal one queen?","h":"A queen is 9 points. Count by 3s until you reach 9.","s":"9 ÷ 3 = 3","ans":"3","w":["2","4","6"],"row":"qb"},
+{"ty":"count","t":"Count the squares. |How many squares can this knight move to?","h":"A knight jumps in an L: two squares one way, then one to the side.","s":"This knight can reach 2 squares","ans":"2","w":["3","1","4"],"b":{"a1":"N"},"m":["c2","b3"]},
+{"ty":"count","t":"Count the squares. |How many squares can this knight move to?","h":"A knight jumps in an L: two squares one way, then one to the side.","s":"This knight can reach 8 squares","ans":"8","w":["9","7","10"],"b":{"d4":"N"},"m":["c2","e2","b3","f3","b5","f5","c6","e6"]},
+{"ty":"count","t":"Count the squares. |How many squares can this knight move to?","h":"A knight jumps in an L: two squares one way, then one to the side.","s":"This knight can reach 4 squares","ans":"4","w":["5","3","6"],"b":{"a4":"N"},"m":["b2","c3","c5","b6"]},
+{"ty":"count","t":"Count the squares. |How many squares can this rook move to?","h":"A rook slides straight along its row and its column.","s":"This rook can reach 14 squares","ans":"14","w":["15","13","16"],"b":{"d4":"R"},"m":["d1","d2","d3","a4","b4","c4","e4","f4","g4","h4","d5","d6","d7","d8"]},
+{"ty":"count","t":"Count the squares. |How many squares can this king move to?","h":"A king steps one square in any direction.","s":"This king can reach 3 squares","ans":"3","w":["4","2","5"],"b":{"a1":"K"},"m":["b1","a2","b2"]},
+{"ty":"count","t":"Count the squares. |How many squares can this king move to?","h":"A king steps one square in any direction.","s":"This king can reach 8 squares","ans":"8","w":["9","7","10"],"b":{"e4":"K"},"m":["d3","e3","f3","d4","f4","d5","e5","f5"]},
+{"ty":"count","t":"Count the squares. |How many squares can this bishop move to?","h":"A bishop slides along the slanted lines.","s":"This bishop can reach 7 squares","ans":"7","w":["8","6","9"],"b":{"a1":"B"},"m":["b2","c3","d4","e5","f6","g7","h8"]},
+{"ty":"count","t":"Count the squares. |How many squares can this bishop move to?","h":"A bishop slides along the slanted lines.","s":"This bishop can reach 13 squares","ans":"13","w":["14","12","15"],"b":{"d4":"B"},"m":["a1","g1","b2","f2","c3","e3","c5","e5","b6","f6","a7","g7","h8"]},
+{"ty":"count","t":"Count the squares. |How many squares can this queen move to?","h":"A queen slides straight and slanted. Count each line, then add.","s":"This queen can reach 21 squares","ans":"21","w":["22","20","23"],"b":{"a1":"Q"},"m":["b1","c1","d1","e1","f1","g1","h1","a2","b2","a3","c3","a4","d4","a5","e5","a6","f6","a7","g7","a8","h8"]},
+{"ty":"count","t":"The pawns are friends and block the way. |How many squares can this rook move to?","h":"A rook slides straight along its row and its column.","s":"This rook can reach 8 squares","ans":"8","w":["9","7","10"],"b":{"c3":"R","c6":"P","f3":"P"},"m":["c1","c2","a3","b3","d3","e3","c4","c5"]},
+{"ty":"count","t":"The pawns are friends and block the way. |How many squares can this bishop move to?","h":"A bishop slides along the slanted lines.","s":"This bishop can reach 8 squares","ans":"8","w":["9","7","10"],"b":{"d4":"B","f6":"P","b2":"P"},"m":["g1","f2","c3","e3","c5","e5","b6","a7"]},
+{"ty":"board","t":"A chess board has 8 rows with 8 squares in each.|How many squares?","h":"Think of 8 rows of 8, or 8 × 8.","s":"8 × 8 = 64","ans":"64","w":["56","16","72"],"b":{}},
+{"ty":"board","t":"Half of the 64 squares are dark.|How many dark squares?","h":"Split 64 into two equal parts.","s":"64 ÷ 2 = 32","ans":"32","w":["30","24","36"],"b":{}},
+{"ty":"board","t":"Each side starts with 8 pawns and 8 other pieces.|How many pieces start on the whole board?","h":"One side has 8 + 8. Then double it.","s":"16 × 2 = 32","ans":"32","w":["16","24","64"],"b":{}},
+{"ty":"board","t":"Dot paints the first 3 rows of the board. Each row has 8 squares.|How many squares does she paint?","h":"3 rows of 8.","s":"3 × 8 = 24","ans":"24","w":["11","16","32"],"b":{},"m":["a1","b1","c1","d1","e1","f1","g1","h1","a2","b2","c2","d2","e2","f2","g2","h2","a3","b3","c3","d3","e3","f3","g3","h3"]},
+{"ty":"board","t":"The board is 8 squares long and 8 squares wide.|What is its perimeter?","h":"Walk around the edge: 8 + 8 + 8 + 8.","s":"8 + 8 + 8 + 8 = 32","ans":"32","w":["64","16","24"],"b":{}},
+{"ty":"board","t":"The game starts with 32 pieces. 9 have been captured.|How many pieces are still on the board?","h":"Take 9 away from 32.","s":"32 − 9 = 23","ans":"23","w":["21","24","41"],"b":{}},
+{"ty":"board","t":"Kai sets up 4 chess boards. Each one needs 32 pieces.|How many pieces does he need?","h":"4 × 30 = 120, and 4 × 2 = 8. Add them.","s":"4 × 32 = 128","ans":"128","w":["126","118","36"],"b":{}},
+{"ty":"board","t":"A rook covers 1 row out of 8.|What fraction of the board is one row?","h":"There are 8 equal rows. We mean just 1 of them.","s":"1 out of 8 equal rows is 1/8","ans":"1/8","w":["1/4","8/1","1/7"],"b":{},"m":["a1","b1","c1","d1","e1","f1","g1","h1"]},
+{"ty":"coord","t":"Felix's knight is on the glowing square.|What is the name of this square?","h":"Read the letter at the bottom first. Then read the number at the side.","s":"The square is f3","ans":"f3","w":["c6","g3","f4"],"b":{"f3":"N"},"m":["f3"]},
+{"ty":"coord","t":"Slimebeard's rook is on the glowing square.|What is the name of this square?","h":"Read the letter at the bottom first. Then read the number at the side.","s":"The square is b7","ans":"b7","w":["g2","c7","b8"],"b":{"b7":"r"},"m":["b7"]},
+{"ty":"coord","t":"Pip's bishop is on the glowing square.|What is the name of this square?","h":"Read the letter at the bottom first. Then read the number at the side.","s":"The square is c4","ans":"c4","w":["d3","d4","c5"],"b":{"c4":"B"},"m":["c4"]},
+{"ty":"coord","t":"Ollie's queen is on the glowing square.|What is the name of this square?","h":"Read the letter at the bottom first. Then read the number at the side.","s":"The square is h5","ans":"h5","w":["e8","a5","h6"],"b":{"h5":"Q"},"m":["h5"]},
+{"ty":"coord","t":"Bolt needs a landing spot.|Tap the square e4.","h":"Find the letter at the bottom, then go up to the number.","s":"Here is e4","b":{},"tap":["e4"]},
+{"ty":"coord","t":"Bolt needs a landing spot.|Tap the square c6.","h":"Find the letter at the bottom, then go up to the number.","s":"Here is c6","b":{},"tap":["c6"]},
+{"ty":"coord","t":"Bolt needs a landing spot.|Tap the square g2.","h":"Find the letter at the bottom, then go up to the number.","s":"Here is g2","b":{},"tap":["g2"]},
+{"ty":"coord","t":"Bolt needs a landing spot.|Tap the square b5.","h":"Find the letter at the bottom, then go up to the number.","s":"Here is b5","b":{},"tap":["b5"]},
+{"ty":"path","t":"The knight wants to land on the glowing star square.|What is the fewest number of moves?","h":"A knight jumps in an L: two squares one way, then one to the side. Try to find a short path.","s":"The fewest is 1 move","ans":"1","w":["2","3","4"],"b":{"b1":"N"},"m":["c3"],"star":1},
+{"ty":"path","t":"The knight wants to land on the glowing star square.|What is the fewest number of moves?","h":"A knight jumps in an L: two squares one way, then one to the side. Try to find a short path.","s":"The fewest is 2 moves","ans":"2","w":["3","1","4"],"b":{"g1":"N"},"m":["e5"],"star":1},
+{"ty":"path","t":"The knight wants to land on the glowing star square.|What is the fewest number of moves?","h":"A knight jumps in an L: two squares one way, then one to the side. Try to find a short path.","s":"The fewest is 4 moves","ans":"4","w":["5","3","6"],"b":{"a1":"N"},"m":["b2"],"star":1},
+{"ty":"path","t":"The king wants to land on the glowing star square.|What is the fewest number of moves?","h":"A king steps one square in any direction. Try to find a short path.","s":"The fewest is 5 moves","ans":"5","w":["6","4","7"],"b":{"a1":"K"},"m":["f4"],"star":1},
+{"ty":"path","t":"The king wants to land on the glowing star square.|What is the fewest number of moves?","h":"A king steps one square in any direction. Try to find a short path.","s":"The fewest is 6 moves","ans":"6","w":["7","5","8"],"b":{"e1":"K"},"m":["e7"],"star":1},
+{"ty":"path","t":"The rook wants to land on the glowing star square.|What is the fewest number of moves?","h":"A rook slides straight along its row and its column. Try to find a short path.","s":"The fewest is 2 moves","ans":"2","w":["3","1","4"],"b":{"a1":"R"},"m":["h8"],"star":1},
+{"ty":"path","t":"The bishop wants to land on the glowing star square.|What is the fewest number of moves?","h":"A bishop slides along the slanted lines. Try to find a short path.","s":"The fewest is 1 move","ans":"1","w":["2","3","4"],"b":{"c1":"B"},"m":["a3"],"star":1},
+{"ty":"path","t":"The bishop wants to land on the glowing star square.|What is the fewest number of moves?","h":"A bishop slides along the slanted lines. Try to find a short path.","s":"The fewest is 2 moves","ans":"2","w":["3","1","4"],"b":{"f1":"B"},"m":["a4"],"star":1},
+{"ty":"path","t":"The queen wants to land on the glowing star square.|What is the fewest number of moves?","h":"A queen slides straight and slanted. Count each line, then add. Try to find a short path.","s":"The fewest is 2 moves","ans":"2","w":["3","1","4"],"b":{"a1":"Q"},"m":["b8"],"star":1},
+{"ty":"mate","t":"Slimebeard's king is almost trapped!|Tap the square where the queen makes checkmate.","h":"Look for a check. Can the king run away, block, or capture? If he cannot, it is checkmate.","s":"Queen to a2 is checkmate. The king has nowhere to go","b":{"f7":"Q","c7":"p","b7":"p","c5":"K","a5":"k"},"frm":"f7","tap":["a2"]},
+{"ty":"mate","t":"Slimebeard's king is almost trapped!|Tap the square where the rook makes checkmate.","h":"Look for a check. Can the king run away, block, or capture? If he cannot, it is checkmate.","s":"Rook to a4 is checkmate. The king has nowhere to go","b":{"b8":"R","e7":"K","e4":"R","a2":"k"},"frm":"e4","tap":["a4"]},
+{"ty":"mate","t":"Slimebeard's king is almost trapped!|Tap the square where the queen makes checkmate.","h":"Look for a check. Can the king run away, block, or capture? If he cannot, it is checkmate.","s":"Queen to e1 is checkmate. The king has nowhere to go","b":{"e7":"Q","h6":"K","f6":"p","f2":"R","a1":"k"},"frm":"e7","tap":["e1"]},
+{"ty":"mate","t":"Slimebeard's king is almost trapped!|Tap the square where the rook makes checkmate.","h":"Look for a check. Can the king run away, block, or capture? If he cannot, it is checkmate.","s":"Rook to h5 is checkmate. The king has nowhere to go","b":{"b7":"p","d6":"p","g5":"R","f2":"K","h1":"k"},"frm":"g5","tap":["h5"]},
+{"ty":"mate","t":"Slimebeard's king is almost trapped!|Tap the square where the rook makes checkmate.","h":"Look for a check. Can the king run away, block, or capture? If he cannot, it is checkmate.","s":"Rook to c8 is checkmate. The king has nowhere to go","b":{"a8":"k","h7":"Q","e7":"r","a6":"K","c3":"R","b3":"p"},"frm":"c3","tap":["c8"]},
+{"ty":"mate","t":"Slimebeard's king is almost trapped!|Tap the square where the queen makes checkmate.","h":"Look for a check. Can the king run away, block, or capture? If he cannot, it is checkmate.","s":"Queen to b8 is checkmate. The king has nowhere to go","b":{"e8":"B","d8":"k","f6":"K","e5":"Q","h4":"p","e2":"p"},"frm":"e5","tap":["b8"]},
+{"ty":"mate","t":"Slimebeard's king is almost trapped!|Tap the square where the queen makes checkmate.","h":"Look for a check. Can the king run away, block, or capture? If he cannot, it is checkmate.","s":"Queen to h4 is checkmate. The king has nowhere to go","b":{"d7":"p","b4":"Q","h3":"k","f3":"K","g2":"N","e2":"p"},"frm":"b4","tap":["h4"]},
+{"ty":"mate","t":"Slimebeard's king is almost trapped!|Tap the square where the rook makes checkmate.","h":"Look for a check. Can the king run away, block, or capture? If he cannot, it is checkmate.","s":"Rook to a1 is checkmate. The king has nowhere to go","b":{"g7":"p","d6":"N","f4":"p","a4":"k","c3":"K","e1":"R"},"frm":"e1","tap":["a1"]},
+{"ty":"mate","t":"Slimebeard's king is almost trapped!|Tap the square where the queen makes checkmate.","h":"Look for a check. Can the king run away, block, or capture? If he cannot, it is checkmate.","s":"Queen to e2 is checkmate. The king has nowhere to go","b":{"f8":"K","e6":"r","h4":"p","e4":"R","d3":"k","c3":"p","a2":"Q"},"frm":"a2","tap":["e2"]},
+{"ty":"mate","t":"Slimebeard's king is almost trapped!|Tap the square where the rook makes checkmate.","h":"Look for a check. Can the king run away, block, or capture? If he cannot, it is checkmate.","s":"Rook to h5 is checkmate. The king has nowhere to go","b":{"f7":"K","h6":"k","b5":"R","a4":"p","g3":"p","f3":"B","e3":"p"},"frm":"b5","tap":["h5"]},
+{"ty":"fork","t":"The knight can attack the king and the queen at the same time. That is called a fork!|Tap the square for the fork.","h":"Try each L jump. From there, which two big pieces would the knight attack?","s":"Knight to d3 is a fork. One move, two jobs","b":{"g6":"p","b5":"K","b2":"N","e1":"k","c1":"q"},"frm":"b2","tap":["d3"]},
+{"ty":"fork","t":"The knight can attack the king and the rook at the same time. That is called a fork!|Tap the square for the fork.","h":"Try each L jump. From there, which two big pieces would the knight attack?","s":"Knight to c6 is a fork. One move, two jobs","b":{"d8":"N","e7":"k","g4":"p","b4":"r","f2":"K"},"frm":"d8","tap":["c6"]},
+{"ty":"fork","t":"The knight can attack the king and the queen at the same time. That is called a fork!|Tap the square for the fork.","h":"Try each L jump. From there, which two big pieces would the knight attack?","s":"Knight to b5 is a fork. One move, two jobs","b":{"c7":"N","a7":"k","d6":"q","g2":"p","e2":"K"},"frm":"c7","tap":["b5"]},
+{"ty":"fork","t":"The knight can attack the king and the rook at the same time. That is called a fork!|Tap the square for the fork.","h":"Try each L jump. From there, which two big pieces would the knight attack?","s":"Knight to g4 is a fork. One move, two jobs","b":{"h7":"K","b6":"p","e3":"N","h2":"k","f2":"r"},"frm":"e3","tap":["g4"]},
+{"ty":"fork","t":"The knight can attack the king and the queen at the same time. That is called a fork!|Tap the square for the fork.","h":"Try each L jump. From there, which two big pieces would the knight attack?","s":"Knight to d3 is a fork. One move, two jobs","b":{"b4":"k","a4":"p","f2":"N","a2":"K","e1":"q"},"frm":"f2","tap":["d3"]},
+{"ty":"free","t":"The queen can capture more than one piece, but only one is safe to take.|Tap the safe one.","h":"Before you grab, look: can anyone capture you back?","s":"The knight on h6 has no guard, so it is safe to take","b":{"h6":"n","h5":"Q","h4":"K","g4":"p","b3":"r","d1":"k"},"frm":"h5","tap":["h6"]},
+{"ty":"free","t":"The rook can capture more than one piece, but only one is safe to take.|Tap the safe one.","h":"Before you grab, look: can anyone capture you back?","s":"The bishop on d4 has no guard, so it is safe to take","b":{"g7":"p","d7":"R","d4":"b","c3":"n","b2":"k","h1":"K"},"frm":"d7","tap":["d4"]},
+{"ty":"free","t":"The bishop can capture more than one piece, but only one is safe to take.|Tap the safe one.","h":"Before you grab, look: can anyone capture you back?","s":"The pawn on g6 has no guard, so it is safe to take","b":{"c8":"r","b7":"k","g6":"p","f5":"B","e4":"K","a4":"n"},"frm":"f5","tap":["g6"]},
+{"ty":"free","t":"The queen can capture more than one piece, but only one is safe to take.|Tap the safe one.","h":"Before you grab, look: can anyone capture you back?","s":"The pawn on b5 has no guard, so it is safe to take","b":{"g7":"K","d5":"Q","b5":"p","g3":"k","e3":"b","h2":"p","d2":"n"},"frm":"d5","tap":["b5"]},
+{"ty":"free","t":"The rook can capture more than one piece, but only one is safe to take.|Tap the safe one.","h":"Before you grab, look: can anyone capture you back?","s":"The pawn on d7 has no guard, so it is safe to take","b":{"a8":"n","g7":"k","d7":"p","h6":"r","d6":"R","d5":"K","d2":"p"},"frm":"d6","tap":["d7"]},
+{"ty":"skill","t":"|What should you do before you move a piece?","h":"","s":"Good players pause and check. It helps in chess, in math, and when you cross the street.","ans":"Stop and look at the whole board","w":["Move as fast as you can","Close your eyes"],"words":1},
+{"ty":"skill","t":"|You lost a game. What is the best thing to do?","h":"","s":"Every great player has lost many games. Each one teaches something new.","ans":"Say good game and learn from it","w":["Throw the pieces","Never play again"],"words":1},
+{"ty":"skill","t":"|Your friend made a mistake in the game. What do you do?","h":"","s":"Chess is more fun when both players grow. Helping each other makes everyone better.","ans":"Play kindly and explain if they ask","w":["Laugh at them","Hide their king"],"words":1},
+{"ty":"skill","t":"|You found a good move. What do strong players do next?","h":"","s":"A second look often finds something better. That works for math answers too.","ans":"Look for an even better one","w":["Shout","Go to sleep"],"words":1},
+{"ty":"skill","t":"|Why do you make a plan in chess?","h":"","s":"You ask, if I do this, what happens next? Scientists and engineers think that way too.","ans":"To think ahead","w":["To make noise","To hide the board"],"words":1},
+{"ty":"skill","t":"|The queen is strong. Can she win all by herself?","h":"","s":"Pieces that protect each other win games. Teamwork beats one hero.","ans":"No, she needs her team","w":["Yes, always","Only on Mondays"],"words":1}
+];
+const CEASY=[33, 21, 9, 14, 10, 5, 1, 23, 6, 12, 13, 16, 34, 24, 3, 36, 8, 22, 0, 2, 35, 20, 15, 19, 11, 4, 17, 18, 7],CMATH=[38, 22, 37, 21, 16, 49, 44, 48, 40, 41, 7, 13, 32, 29, 34, 12, 10, 2, 31, 39, 43, 42, 27, 24, 28, 20, 0, 47, 8, 36, 26, 11, 17, 23, 33, 14, 3, 18, 35, 45, 1, 4, 5, 9, 30, 25, 46, 6, 19, 15],CORDER=[33, 0, 14, 65, 41, 70, 25, 60, 8, 50, 34, 1, 15, 66, 42, 71, 26, 61, 9, 51, 35, 2, 16, 67, 43, 72, 27, 62, 10, 52, 36, 3, 17, 68, 44, 73, 28, 63, 11, 53, 37, 4, 18, 69, 45, 74, 29, 64, 12, 54, 38, 5, 19, 46, 75, 30, 13, 55, 39, 6, 20, 47, 31, 56, 40, 7, 21, 48, 32, 57, 22, 49, 58, 23, 59, 24];
+const chessQ=n=>{const c=CQ[n],q={ch:1,...c,p:{},v:'x',show:1};if(c.tap)q.ans=c.tap[0];else if(c.words){const o=[c.ans,...c.w];q.kn=1;q.v='';q.opts=[o,[o[1],o[0],o[2]],[o[1],o[2],o[0]]][n%3];q.say=`${c.t.slice(1)} ${q.opts[0]}, ${q.opts[1]}, or ${q.opts[2]}?`}else{rnd.seed(9000+n);q.opts=shuf([c.ans,...c.w])}return q};
 
 /* ---------- question makers: numbers, picture, hint, solution ---------- */
 const val=s=>{const m=/^(\d+)\/(\d+)$/.exec(s);return m?m[1]/m[2]:s};
@@ -408,6 +506,7 @@ tail:()=>`<path d="M52 94Q90 30 136 6 116 60 84 106z" fill="#9fe6f5" opacity=".5
 snowman:()=>`<circle cx="54" cy="82" r="38" fill="${c}"/><circle cx="98" cy="46" r="26" fill="${c}"/><circle cx="46" cy="76" r="9" fill="${s}"/><circle cx="66" cy="98" r="7" fill="${s}"/><circle cx="104" cy="42" r="7" fill="${s}"/>`,
 probe:()=>`<path d="M70 74L16 118M70 74l56 34M70 74L64 126" stroke="#d3e0e4" stroke-width="5"/><path d="M22 40q48 50 96 0-10-22-48-22T22 40" fill="#fff"/><path d="M22 40q48 50 96 0-48 18-96 0" fill="#c9d8dd"/><rect x="52" y="64" width="36" height="22" rx="4" fill="#41606c"/><circle cx="70" cy="75" r="9" fill="${c}"/><circle cx="70" cy="75" r="2.500" fill="#41606c"/>`,
 cloud:()=>`<g fill="${s}"><circle cx="42" cy="82" r="30"/><circle cx="96" cy="84" r="32"/><circle cx="70" cy="50" r="32"/></g><g fill="${c}"><circle cx="48" cy="80" r="20"/><circle cx="90" cy="78" r="22"/><circle cx="68" cy="54" r="20"/></g>`+[[50,78],[88,72],[70,48]].map(([x,y])=>`<path transform="translate(${x-12} ${y-12})" d="M12 1l3.200 7.200 7.800.8-5.900 5.200 1.700 7.700L12 17.900 5.200 21.900l1.700-7.700L1 9l7.800-.8z" fill="#fffbe0"/>`).join(''),
+board:()=>`<clipPath id="${u}"><circle cx="70" cy="70" r="54"/></clipPath><circle cx="70" cy="70" r="54" fill="${c}"/><g clip-path="url(#${u})" fill="${s}">${rep(16,i=>`<path d="M${(i%4)*36+((i>>2)%2?16:-20)+18} ${(i>>2)*28+14}h18v14h-18zM${(i%4)*36+((i>>2)%2?16:-20)} ${(i>>2)*28+28}h18v14h-18z"/>`)}</g><g transform="translate(26 20) scale(2)" fill="#fffaf0" stroke="#24123f" stroke-width="1.500" stroke-linejoin="round">${PC.n}</g>`,
 exo:()=>ball()+`<g clip-path="url(#${u})"><path d="M0 52q17-10 35 0t35 0 35 0 35 0v14q-17 10-35 0t-35 0-35 0-35 0zM0 92q17-10 35 0t35 0 35 0 35 0v12q-17 10-35 0t-35 0-35 0-35 0z" fill="${s}"/><path d="M30 34q18-8 36-2M78 80q16-6 34-2M26 84q10-4 20-1" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></g>`+shade,
 pulsar:()=>`<path d="M70 70L112 2l24 16zM70 70L28 138 4 122z" fill="#fff" opacity=".45"/><path d="M70 70l50-60 9 7zM70 70l-50 60-9-7z" fill="#fff"/><ellipse cx="70" cy="70" rx="54" ry="18" fill="none" stroke="${s}" stroke-width="4" transform="rotate(35 70 70)"/><circle cx="70" cy="70" r="24" fill="${c}"/><circle cx="62" cy="62" r="7" fill="#fff"/>`,
 nova:()=>`<g transform="translate(70 70)">${rep(12,i=>`<path d="M-9 0L0 ${i%2?-46:-66} 9 0z" fill="${i%2?c:s}" transform="rotate(${i*30})"/>`)}<circle r="30" fill="${c}"/><circle r="19" fill="#ffe9b0"/><circle r="9" fill="#fff"/></g>`,
@@ -450,7 +549,7 @@ const keep=()=>{merge();local()};
 const encode=()=>'SHUTTLE1.'+btoa(JSON.stringify({...others,[dev]:{...mine,pin:undefined}}));
 const decode=t=>{const m=/SHUTTLE1\.([A-Za-z0-9+/=]+)/.exec(t.replace(/\s/g,''));if(!m)return null;try{const o=JSON.parse(atob(m[1])),out={};
  for(const k in o){const d=o[k];if(!/^[a-z0-9]{1,20}$/.test(k)||!d||typeof d!=='object')return null;const c=fresh(num(d.e));
-  for(const id of['sci',...M.flatMap(m=>[m.id,'k_'+m.id])]){if(d.done&&d.done[id])c.done[id]=Math.min(3,num(d.done[id]));if(d.at&&d.at[id])c.at[id]=num(d.at[id]);if(d.st&&Array.isArray(d.st[id]))c.st[id]=[num(d.st[id][0]),num(d.st[id][1])];if(d.re&&Array.isArray(d.re[id]))c.re[id]=d.re[id].slice(-10).map(x=>({t:num(x.t),w:x.w?1:0}))}
+  for(const id of['sci','chess','chs',...M.flatMap(m=>[m.id,'k_'+m.id])]){if(d.done&&d.done[id])c.done[id]=Math.min(3,num(d.done[id]));if(d.at&&d.at[id])c.at[id]=num(d.at[id]);if(d.st&&Array.isArray(d.st[id]))c.st[id]=[num(d.st[id][0]),num(d.st[id][1])];if(d.re&&Array.isArray(d.re[id]))c.re[id]=d.re[id].slice(-10).map(x=>({t:num(x.t),w:x.w?1:0}))}
   for(const y in d.days||{})if(/^\d{4}-\d\d-\d\d$/.test(y))c.days[y]={ms:num(d.days[y].ms),n:num(d.days[y].n),ok:num(d.days[y].ok)};
   c.goal=[10,15,20,30].includes(d.goal)?d.goal:20;c.from=[1,2,3,4,5].includes(d.from)?d.from:3;c.set=num(d.set);out[k]=c}return out}catch(e){return null}};
 /* keep whichever copy of a record has more play in it */
@@ -459,31 +558,36 @@ function addCode(t){const o=decode(t);if(!o)return'That code did not work. Copy 
  for(const k in o)if(k!==dev&&(!others[k]||amount(o[k])>=amount(others[k])))others[k]=o[k];merge();local();home();return'Added. Stars, minutes and skills are combined.'}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur)local()});
 addEventListener('storage',e=>{if(e.key===KEY)try{load();merge();if(!cur)home()}catch(x){}});
-const byId=id=>M.find(m=>m.id===id);
+const CHESS={id:'chess',g:0,n:'Chess station',k:'How much is each piece worth?',G:'chess',sky:'#3b2a7a',c:'#efe6ff',s:'#7c4fe0',x:'board',th:'Thinking ahead',e:[],kn:[],
+ i:'Welcome to the Chess station, a castle floating in space! Slimebeard brags that he never loses, and he moves as fast as he can. Felix sits down, takes a breath, and looks at the whole board.',
+ l:'Every piece is worth points. A pawn is 1, a knight or a bishop is 3, a rook is 5, and a queen is 9. The king is priceless.',
+ z:'Slimebeard moved so fast that he gave away his queen. Felix stopped, looked, and thought, if I do this, what happens next? He won, and then he showed Slimebeard how. Thinking ahead helps in chess, in math, and in life.',
+ f:'There are more possible chess games than there are atoms in all of space that we can see.'};
+const byId=id=>id==='chess'?CHESS:M.find(m=>m.id===id);
 /* travel order: Kennedy Space Center opens Grade 3. M itself keeps its order, because each question's numbers depend on it */
 const TRIP=[...M].sort((a,b)=>a.g-b.g||(b.id==='ksc')-(a.id==='ksc'));
 
 /* ---------- voice and sound ---------- */
 const device='speechSynthesis' in self&&'SpeechSynthesisUtterance' in self;
 const ord={2:'half',3:'third',4:'fourth',5:'fifth',6:'sixth',8:'eighth',10:'tenth',12:'twelfth'};
-const spoken=t=>t.replace(/<[^>]+>/g,' ').replace(/(\d+)\/(\d+)/g,(_,a,b)=>ord[b]?`${a} ${ord[b]}${a>1?'s':''}`:`${a} over ${b}`).replace(/−/g,'minus').replace(/×/g,'times').replace(/÷/g,'divided by').replace(/(\d+) r (\d+)/g,'$1 remainder $2').replace(/\|/g,' ').replace(/…/g,'').replace(/\s+/g,' ').trim();
+const spoken=t=>t.replace(/<[^>]+>/g,' ').replace(/\b([a-h])([1-8])\b/g,(_,a,b)=>a.toUpperCase()+' '+b).replace(/(\d+)\/(\d+)/g,(_,a,b)=>ord[b]?`${a} ${ord[b]}${a>1?'s':''}`:`${a} over ${b}`).replace(/−/g,'minus').replace(/×/g,'times').replace(/÷/g,'divided by').replace(/(\d+) r (\d+)/g,'$1 remainder $2').replace(/\|/g,' ').replace(/…/g,'').replace(/\s+/g,' ').trim();
 const el=new Audio(),packs={};let turn=0,unlocked=false;
 const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 const unlock=()=>{if(unlocked)return;unlocked=true;try{el.src=SILENT;el.play().catch(()=>{})}catch(e){}};
 /* one pack per mission: recorded clips joined in an mp3, with byte ranges by sentence */
 const pack=id=>packs[id]=packs[id]||Promise.all([fetch(`voice/${id}.json`).then(r=>r.ok?r.json():Promise.reject()),fetch(`voice/${id}.mp3`).then(r=>r.ok?r.arrayBuffer():Promise.reject())]).then(([ix,buf])=>({ix,buf})).catch(()=>{delete packs[id];return null});
-const hush=()=>{turn++;if(hall.on)hstop();el.pause();if(device)try{speechSynthesis.cancel()}catch(e){}};
+const hush=()=>{turn++;el.pause();if(device)try{speechSynthesis.cancel()}catch(e){}};
 const MEN=/aaron|evan|nathan|tom\b|alex\b|daniel|arthur|oliver|guy|andrew|brian|christopher|eric|roger|steffan|david|mark\b|james|rishi|gordon|fred|google uk english male|\bmale/i;
 const robot=t=>{if(!device)return;try{const u=new SpeechSynthesisUtterance(t),vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)&&MEN.test(v.name)&&!/female/i.test(v.name)),sc=v=>(/premium|natural|neural/i.test(v.name)?4:0)+(/enhanced|online/i.test(v.name)?2:0)+(/US/.test(v.lang)?1:0);vs.sort((a,b)=>sc(b)-sc(a));if(vs[0])u.voice=vs[0];else u.pitch=.8;u.lang=vs[0]?vs[0].lang:'en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 async function speak(lines,force){hush();if(!(snd||force))return;const me=turn;lines=lines.map(spoken);
- const ps=await Promise.all([pack(cur?cur.id:'pad'),pack('common'),pack('piano')]);if(me!==turn)return;
+ const ps=await Promise.all([pack(cur?cur.id:'pad'),pack('common'),pack('piano'),cur&&cur.q&&cur.q.ch?pack('chess'):null]);if(me!==turn)return;
  for(let i=0;i<lines.length;i++){const t=lines[i],k=ps.find(p=>p&&p.ix[t]);if(!k){if(t[0]==='♪')continue;robot(lines.slice(i).filter(x=>x[0]!=='♪').join(' '));return}
   const [o,n]=k.ix[t],url=URL.createObjectURL(new Blob([k.buf.slice(o,o+n)],{type:'audio/mpeg'}));
   const ok=await new Promise(done=>{el.onended=()=>done(true);el.onerror=()=>done(false);el.onpause=()=>{if(me!==turn)done(true)};el.src=url;el.play().catch(()=>done(false))});
   URL.revokeObjectURL(url);if(me!==turn)return;if(!ok){robot(lines.slice(i).filter(x=>x[0]!=='♪').join(' '));return}}}
 /* every right answer plays the next phrase of a two-hand piece, eight phrases each */
 const step=()=>{let n=0;for(let i=0;i<cur.i;i++)if(!isSci(i))n++;return n+(cur.mode==='daily'?cur.leg*8:0)};
-const tune=()=>'epmo'[(cur.mode==='daily'?Math.floor(step()/8):M.findIndex(m=>m.id===cur.id))%4];
+const tune=()=>'epmo'[(cur.mode==='daily'?Math.floor(step()/8):Math.max(0,M.findIndex(m=>m.id===cur.id)))%4];
 const TITLE={e:'Für Elise by Beethoven',p:'the Prelude in C by Bach',m:'the Minuet in G by Petzold',o:'Ode to Joy by Beethoven'};
 /* piano sound: one recorded note every three semitones, shifted by at most one */
 let ac,bufs={};
@@ -491,34 +595,6 @@ const sampler=async()=>{ac=ac||new (self.AudioContext||self.webkitAudioContext)(
  if(!bufs.ok){const ks=Object.keys(p.ix).filter(k=>/^♪s\d+$/.test(k));await Promise.all(ks.map(async k=>{const[o,l]=p.ix[k];bufs[+k.slice(2)]=await ac.decodeAudioData(p.buf.slice(o,o+l))}));bufs.ok=true}return true};
 const note1=(n,when,dur,vol)=>{const b=Math.max(36,Math.min(84,36+3*Math.round((n-36)/3))),x=ac.createBufferSource(),g=ac.createGain();x.buffer=bufs[b];x.playbackRate.value=2**((n-b)/12);g.gain.setValueAtTime(vol,when);g.gain.setValueAtTime(vol,when+dur);g.gain.exponentialRampToValueAtTime(.001,when+dur+.35);x.connect(g).connect(ac.destination);x.start(when);x.stop(when+dur+.4);return x};
 const key=async n=>{try{if(await sampler())note1(n,ac.currentTime,1.6,.8)}catch(e){}};
-
-/* ---------- concert hall ---------- */
-const prelude=()=>{const abc=n=>{const m=/([A-G])([#b]?)(\d)/.exec(n),o=+m[3],a=m[2]==='#'?'^':m[2]==='b'?'_':'';return a+(o>4?m[1].toLowerCase()+"'".repeat(o-5):m[1]+','.repeat(4-o))};
- const B='C4 E4 G4 C5 E5|C4 D4 A4 D5 F5|B3 D4 G4 D5 F5|C4 E4 G4 C5 E5|C4 E4 A4 E5 A5|C4 D4 F#4 A4 D5|B3 D4 G4 D5 G5|B3 C4 E4 G4 C5|A3 C4 E4 G4 C5|D3 A3 D4 F#4 C5|G3 B3 D4 G4 B4|G3 Bb3 E4 G4 C#5|F3 A3 D4 A4 D5|F3 Ab3 D4 F4 B4|E3 G3 C4 G4 C5|E3 F3 A3 C4 F4|D3 F3 A3 C4 F4|G2 D3 G3 B3 F4|C3 E3 G3 C4 E4|C3 G3 Bb3 C4 E4|F2 F3 A3 C4 E4|F#2 C3 A3 C4 Eb4|Ab2 F3 B3 C4 D4|G2 F3 G3 B3 D4|G2 E3 G3 C4 E4|G2 D3 G3 C4 F4|G2 D3 G3 B3 F4|G2 Eb3 A3 C4 F#4|G2 E3 G3 C4 G4|G2 D3 G3 C4 F4|G2 D3 G3 B3 F4|C2 C3 G3 Bb3 E4'.split('|').map(b=>b.split(' ').map(abc));
- const R=B.map(([,,x,y,z])=>{const g=`z2${x}${y} ${z}${x}${y}${z}`;return g+' '+g}),L=B.map(([a,b])=>`${a}${b}7 ${a}${b}7`);
- const ln=a=>{let o='';for(let i=0;i<a.length;i+=2)o+=a.slice(i,i+2).join('|')+'|\n';return o};
- return `X:1\nM:4/4\nL:1/16\nQ:1/4=72\n%%staves {1 2}\nK:C\nV:1 clef=treble\nV:2 clef=bass\n[V:1]\n${ln([...R,"z2F,A, CFCA, CA,F,A, F,D,F,D,","z2GB dfdB dBGB DFED","[EGc]16"])}[V:2]\n${ln([...L,"C,,C,15","C,,B,,15","[C,,C,]16"])}`};
-const V2=(m,l,q,k,R,L,c='bass')=>`X:1\nM:${m}\nL:${l}\nQ:${q}\n%%staves {1 2}\nK:${k}\nV:1 clef=treble\nV:2 clef=${c}\n[V:1]\n${R}\n[V:2]\n${L}`;
-const PIECES=[
-['Prelude in C','J. S. Bach, complete',prelude(),true],
-['Für Elise','Beethoven, opening',V2('3/8','1/16','3/8=40','Am','e^d|e^de B=dc|A2z CEA|B2z E^GB|c2z Ee^d|e^de B=dc|A2z CEA|B2z EcB|A4|]','z2|z6|A,,E,A, z3|E,,E,^G, z3|A,,E,A, z3|z6|A,,E,A, z3|E,,E,^G, z3|A,,E,A,z|]'),true],
-['Minuet in G','Petzold, first part',V2('3/4','1/8','1/4=126','G','d2 GABc|d2 G2 G2|e2 cdef|g2 G2 G2|c2 dcBA|B2 cBAG|F2 GABG|A6|\nd2 GABc|d2 G2 G2|e2 cdef|g2 G2 G2|c2 dcBA|B2 cBAG|A2 BAGF|G6|]','[G,B,D]4 A,2|B,6|C6|B,6|A,6|G,6|D2 B,2 G,2|D2 D,CB,A,|\nB,4 A,2|G,2 B,2 G,2|C6|B,2 CB,A,G,|A,4 F,2|G,4 B,2|C2 D2 D,2|G,4 G,,2|]'),false],
-['Sonata in C, K. 545','Mozart, opening',V2('4/4','1/16','1/4=120','C','c8 e4 g4|B6cd c4 z4|a8 g4 c\'4|g4 f2ef e4 z4|]','C2G2E2G2 C2G2E2G2|D2G2F2G2 C2G2E2G2|C2A2F2A2 C2G2E2G2|B,2G2D2G2 C2G2E2G2|]','treble'),false]];
-const hall={i:0,hand:'both',sp:1,tune:null,src:[],timer:0,raf:0,on:false,w:0};
-let abcLib=null;const needAbc=()=>abcLib=abcLib||new Promise((y,n)=>{const e=document.createElement('script');e.src='lib/abcjs-basic-min.js';e.onload=()=>y(self.ABCJS);e.onerror=()=>{abcLib=null;n()};document.head.append(e)});
-const hstop=()=>{hall.on=false;clearTimeout(hall.timer);cancelAnimationFrame(hall.raf);hall.src.forEach(x=>{try{x.stop()}catch(e){}});hall.src=[];document.querySelectorAll('#score .now').forEach(x=>x.classList.remove('now'));$('hplay').textContent='Play'};
-async function draw(){hstop();$('pcs').innerHTML=PIECES.map(([t,b],i)=>`<button data-pc="${i}" aria-pressed="${i===hall.i}">${t}</button>`).join('');$('hmsg').textContent=PIECES[hall.i][1];
- try{const A=await needAbc(),w=$('score').clientWidth;hall.w=w;hall.tune=A.renderAbc('sheet',PIECES[hall.i][2],{add_classes:true,responsive:'resize',staffwidth:w<560?430:w<900?680:960,paddingleft:4,paddingright:4,wrap:{minSpacing:1.3,maxSpacing:2.6,preferredMeasuresPerLine:w<560?1:w<900?2:4}})[0]}catch(e){$('hmsg').textContent='The sheet music did not load. Tap Refresh and try again.'}}
-async function hplay(){if(hall.on){hstop();return}hush();if(!hall.tune)await draw();if(!hall.tune||!await sampler())return;hall.on=true;$('hplay').textContent='Stop';
- const t=hall.tune,seq=t.setUpAudio({}),bpmq=t.getBpm(),bl=t.getBeatLength(),whole=60/(bpmq*hall.sp)/bl,ped=PIECES[hall.i][3],bar=t.getBarLength(),pick=t.getPickupLength(),t0=ac.currentTime+.15;let end=0;const ns=[];
- seq.tracks.forEach((tr,v)=>{if(hall.hand!=='both'&&+hall.hand!==v)return;tr.forEach(n=>{if(n.cmd==='note')ns.push({v,...n})})});ns.sort((a,b)=>a.start-b.start);
- for(const n of ns){let d=n.duration;if(ped){const h=hall.i?bar:bar/2,k=Math.floor((n.start-pick+1e-6)/h);d=Math.max(d,(k+1)*h+pick-n.start)}hall.src.push(note1(n.pitch,t0+n.start*whole,Math.min(3,d*whole),n.v?.5:.72));end=Math.max(end,(n.start+n.duration)*whole)}
- /* light up the notes: the score's own timing table, in step with the sound */
- const T=new ABCJS.TimingCallbacks(t,{qpm:bpmq*hall.sp}),ev=T.noteTimings.filter(e=>e.type==='event');let k=0,lit=[],top=-1;
- const f=()=>{if(!hall.on)return;const ms=(ac.currentTime-t0)*1000;let now=null;while(k<ev.length&&ev[k].milliseconds<=ms)now=ev[k++];if(now){lit.forEach(x=>x.classList.remove('now'));lit=(now.elements||[]).flat().filter(x=>x&&x.classList&&(hall.hand==='both'||x.classList.contains('abcjs-v'+hall.hand)));lit.forEach(x=>x.classList.add('now'));if(now.top!==top&&now.elements[0]&&now.elements[0][0]){top=now.top;const b=$('score'),y=now.elements[0][0].getBoundingClientRect().top-b.getBoundingClientRect().top;if(y<20||y>b.clientHeight-170)b.scrollTo({top:b.scrollTop+y-50,behavior:'smooth'})}}hall.raf=requestAnimationFrame(f)};f();
- hall.timer=setTimeout(hstop,(end+1)*1000)}
-new ResizeObserver(()=>{const w=$('score').clientWidth;if(hall.tune&&w&&Math.abs(w-hall.w)>30)draw()}).observe($('score'));
-new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();draw()}},{rootMargin:'400px'}).observe(document.querySelector('.hall'));
 
 /* ---------- refresh ---------- */
 /* Checks for a new version of the game, then reloads. Progress is saved first. */
@@ -573,8 +649,10 @@ const quiz=(m,k)=>{const i=m.g>2?k%16:k<30?k%10:k<39?10+k%3:13+k%3;rnd.seed((M.i
 /* science questions: the right answer is written first in the data, and moves to a fixed place here */
 const science=(m,k)=>{const[q,a,b,c,why]=m.kn[k],o=[[a,b,c],[b,a,c],[b,c,a]][(k+M.indexOf(m))%3];return{kn:1,ans:a,opts:o,t:'|'+q,say:`${q} ${o[0]}, ${o[1]}, or ${o[2]}?`,h:'',s:why,v:'',p:{}}};
 /* in every ten questions, two are science */
-const isSci=i=>i%10===3||i%10===8;
-self.shuttleTexts=id=>{if(id==='common')return[...Object.values(SAY),...BREAKS].map(spoken);const m=byId(id),o=[m.i,m.l,EX[m.G](m.e)[1],m.z||'Did you know? '+m.f];if(m.z)o.push('Did you know? '+m.f);for(let k=0;k<bank(m);k++){const q=quiz(m,k);o.push(q.t,q.h,q.s)}m.kn.forEach((_,k)=>{const q=science(m,k);o.push(q.say,q.s)});return[...new Set(o.map(spoken))]};
+const isSci=i=>cur.id!=='chess'&&(i%10===3||i%10===8);
+/* one of the eight math questions uses a chess board */
+const isChess=i=>i%10===6;
+self.shuttleTexts=id=>{if(id==='common')return[...Object.values(SAY),...BREAKS].map(spoken);if(id==='chess')return[...new Set([CHESS.i,CHESS.l,EX.chess()[1],CHESS.z,'Did you know? '+CHESS.f,...CQ.flatMap((_,n)=>{const q=chessQ(n);return[q.say||q.t,q.h,q.s]})].filter(Boolean).map(spoken))];const m=byId(id),o=[m.i,m.l,EX[m.G](m.e)[1],m.z||'Did you know? '+m.f];if(m.z)o.push('Did you know? '+m.f);for(let k=0;k<bank(m);k++){const q=quiz(m,k);o.push(q.t,q.h,q.s)}m.kn.forEach((_,k)=>{const q=science(m,k);o.push(q.say,q.s)});return[...new Set(o.map(spoken))]};
 function home(){
  if(cur)local();cur=null;hush();$('play').hidden=true;$('home').hidden=false;
  const nx=nextUp();
@@ -582,7 +660,8 @@ function home(){
  $('week').innerHTML=[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const v=Math.floor(((save.days[today(o)]||{}).ms||0)/60000);return`<span><i class="${v>=g?'on':''}">${v||''}</i>${d.toLocaleDateString('en-US',{weekday:'short'})}</span>`}).join('');$('week').setAttribute('aria-label','Minutes practiced in the last 7 days');
  const seg=(id,a,v,f)=>$(id).innerHTML=a.map(x=>`<button data-set="${id}" data-v="${x}" aria-pressed="${x===v}">${f(x)}</button>`).join('');seg('goal',[10,15,20,30],g,x=>x+' minutes');seg('from',[1,2,3,4,5],save.from,x=>'Grade '+x);
  $('grades').innerHTML=[1,2,3,4,5].sort((a,b)=>(a<save.from)-(b<save.from)||a-b).map(g=>`<section class="grade"><h2>Grade ${g}</h2><p>${GR[g]}</p><div class="stops">${TRIP.filter(m=>m.g===g).map(m=>`<button class="stop ${m===nx?'next':''}" data-m="${m.id}"><svg viewBox="0 0 140 140" aria-hidden="true">${world(m)}</svg><b>${m.n}</b><span>${m.k}</span><div class="stars" role="img" aria-label="${save.done[m.id]||0} of 3 stars">${stars(save.done[m.id]||0)}</div></button>`).join('')}</div></section>`).join('');
- $('prog').innerHTML=[...TRIP,{id:'sci'}].map(m=>{const s=save.st[m.id],p=s?Math.round(s[0]/s[1]*100):0;return`<div class="row"><span>${m.g?`Grade ${m.g}: ${m.k}`:'Science questions'}</span><i><u style="width:${p}%"></u></i><span>${s?p+'%':'Not yet'}</span></div>`}).join('');
+ $('chsT').innerHTML=`<svg viewBox="0 0 140 140" aria-hidden="true">${world(CHESS)}</svg><div><h2>Chess station</h2><p>Count points, find squares, spot forks and make checkmate. Chess is math you can play.</p><button class="go" data-m="chess">Play chess puzzles</button><div class="stars" role="img" aria-label="${save.done.chess||0} of 3 stars">${stars(save.done.chess||0)}</div></div>`;
+ $('prog').innerHTML=[...TRIP,{id:'chess'},{id:'sci'}].map(m=>{const s=save.st[m.id],p=s?Math.round(s[0]/s[1]*100):0;return`<div class="row"><span>${m.g?`Grade ${m.g}: ${m.k}`:m.id==='chess'?'Chess questions':'Science questions'}</span><i><u style="width:${p}%"></u></i><span>${s?p+'%':'Not yet'}</span></div>`}).join('');
 }
 function start(id){cur={mode:'mission',id,stage:'intro',i:0,len:LEN,q:null,miss:0,tried:[],hint:false,ok:0};show(true)}
 /* daily practice: legs of ten: eight math and two science. Odd legs teach the current skill, even legs review learned ones (or the next skill) */
@@ -594,12 +673,14 @@ function leg(n){
  if(single&&!known(byId(cur.id))&&!taught.includes(cur.id)){taught.push(cur.id);cur.stage='intro'}else newQ();
  new Set(plan).forEach(pack);show(true)}
 const pick2=a=>a[Math.floor(Math.random()*a.length)];
-function newQ(){if(cur.plan)cur.id=cur.plan[cur.i];const m=byId(cur.id),sci=isSci(cur.i),n=sci?'k_'+m.id:m.id,k=(save.at[n]||0)%(sci?m.kn.length:bank(m));mine.at[n]=(mine.at[n]||0)+1;keep();const q=sci?science(m,k):quiz(m,m.g>2?k:ORDER[k]);Object.assign(cur,{stage:'ask',q,miss:0,tried:[],hint:false})}
+function newQ(){if(cur.plan)cur.id=cur.plan[cur.i];const m=byId(cur.id);
+ if(m===CHESS||isChess(cur.i)){const L=m===CHESS?CORDER:m.g<3?CEASY:CMATH,n=m===CHESS?'chess':'chs',k=(save.at[n]||0)%L.length;mine.at[n]=(mine.at[n]||0)+1;keep();Object.assign(cur,{stage:'ask',q:chessQ(L[k]),miss:0,tried:[],hint:false});return}
+ const sci=isSci(cur.i),n=sci?'k_'+m.id:m.id,k=(save.at[n]||0)%(sci?m.kn.length:bank(m));mine.at[n]=(mine.at[n]||0)+1;keep();const q=sci?science(m,k):quiz(m,m.g>2?k:ORDER[k]);Object.assign(cur,{stage:'ask',q,miss:0,tried:[],hint:false})}
 let act=Date.now(),tick=Date.now();
 setInterval(()=>{const n=Date.now(),dt=Math.min(n-tick,2000);tick=n;if(!cur||document.hidden||n-act>60000||['dayend'].includes(cur.stage))return;myDay().ms+=dt;merge();if(n%10000<1100)keep();if(cur.mode==='daily')bar()},1000);
 const bar=()=>{$('where').textContent=cur.mode==='daily'?`${mins()} of ${save.goal} minutes`:byId(cur.id).n};
 /* a fixed worked example for each lesson */
-const EX={add:([a,b])=>[dots(a+b,i=>i<a?'':'b'),`${a} + ${b} = ${a+b}`],sub:([a,b])=>[dots(a,i=>i<a-b?'':'x'),`${a} − ${b} = ${a-b}`],place:([a,b])=>[blocks(a*10+b,'#7c4fe0'),`${a} tens and ${b} ones make ${a*10+b}`],miss:([a,b])=>[dots(b,i=>i<a?'':'e'),`${a} and ${b-a} more make ${b}`],
+const EX={chess:()=>[pieceRow('pnbrq'),'So a rook and a knight make 5 + 3 = 8'],add:([a,b])=>[dots(a+b,i=>i<a?'':'b'),`${a} + ${b} = ${a+b}`],sub:([a,b])=>[dots(a,i=>i<a-b?'':'x'),`${a} − ${b} = ${a-b}`],place:([a,b])=>[blocks(a*10+b,'#7c4fe0'),`${a} tens and ${b} ones make ${a*10+b}`],miss:([a,b])=>[dots(b,i=>i<a?'':'e'),`${a} and ${b-a} more make ${b}`],
 add2:([a,b])=>[blocks(a,'#7c4fe0')+blocks(b,'#ff6b4a'),`20 + 10 = 30, and 4 + 3 = 7, so ${a} + ${b} = ${a+b}`],sub2:([a,b])=>[jumps(a,b),`45 − 10 = 35, and 35 − 2 = 33`],skip:([a,b])=>[groups(a,b),`5, 10, 15. So ${a} groups of ${b} make ${a*b}`],time:([a,b])=>[clock(a,b),`Past 3, and the long hand is on the 4: 5, 10, 15, 20. It is 3:20`],
 mul:([a,b])=>[array(a,b),`${a} × ${b} = ${a*b}`],div:([a,b])=>[groups(b,a/b),`${a} ÷ ${b} = ${a/b}`],frac:([a,b])=>[pie(a,b),`3 of the 4 pieces are orange. That is 3/4`],rect:([a,b])=>[rect(a,b,0)+rect(a,b,1),`Area: 4 × 3 = 12 squares. Perimeter: 4 + 3 + 4 + 3 = 14`],
 mul2:([a,b])=>[split(a,b),`30 + 12 = 42, so 14 × 3 = 42`],rem:([a,b])=>[groups(b,2)+'<span class="d b"></span>',`7 ÷ 3 = 2 r 1. That is 2 each, with 1 left over`],fadd:([a,b])=>[cells(8,a,b),`2/8 + 3/8 = 5/8`],big:([a,b])=>[place3(a,b,'+'),`200 + 100 = 300, 40 + 30 = 70, and 5 + 2 = 7. So 245 + 132 = 377`],vol:([a,b,c])=>[box(a,b,c),`One layer is 4 × 2 = 8 cubes. With 3 layers, 8 × 3 = 24`],dec:([a,b])=>[column(a,b),`1.25 + 2.4 = 3.65`],ops:()=>['<p class="ops">4 + <mark>2 × 5</mark></p>',`First 2 × 5 = 10. Then 4 + 10 = 14`],fun:()=>[cells(2,1,0)+cells(3,0,1)+cells(6,3,2),`1/2 is 3/6, and 1/3 is 2/6. So 3/6 + 2/6 = 5/6`],two:([a,b,c])=>[groups(a,b),`3 bags of 4 is 12. Eat 2, and 12 − 2 = 10`]};
@@ -614,23 +695,25 @@ function show(talk){
  if(cur.stage==='lesson'){const[v,s]=EX[m.G](m.e);say=[m.l,s];h=`<div class="two"><div><h2>${m.k}</h2><div class="say">${BOLT}<p>${m.l}</p></div><div class="vis">${v}</div></div><div><p class="ask" style="text-align:center">${fmt(s)}</p><div class="opts" style="grid-template-columns:1fr"><button class="go" data-a="ask">I'm ready</button></div></div></div>`}
  if(cur.stage==='ask'){const q=cur.q,[a,b]=q.t.split('|'),won=cur.tried.includes(q.ans),over=won||cur.miss>1;
   say=[q.say||q.t];
-  h=`<div class="two"><div><div class="keys" role="img" aria-label="Question ${cur.i+1} of ${cur.len}">${rep(cur.len,i=>`<i class="${i<cur.i+(over?1:0)?'on':''} ${over&&i===cur.i?'hit':''} ${[0,1,3,4,5].includes(i%7)&&i<cur.len-1?'bk':''}"></i>`)}</div><div class="say">${(!q.kn&&WHO(q.t))||(cur.i%2?BOLT:PIP)}<div>${q.kn?'<p class="sci">Science question</p>':`<p>${fmt(a)}</p>`}<p class="ask">${fmt(b)}</p></div></div>${q.v&&(q.show||cur.hint||over)?`<div class="vis">${q.v}</div>`:''}</div><div>
-  <div class="opts ${q.kn?'words':''}">${q.opts.map((o,i)=>`<button class="opt ${over&&o===q.ans?'yes':cur.tried.includes(o)?'no':''}" data-o="${i}" ${over||cur.tried.includes(o)?'disabled':''}>${fmt(o)}</button>`).join('')}</div>`;
+  h=`<div class="two"><div><div class="keys" role="img" aria-label="Question ${cur.i+1} of ${cur.len}">${rep(cur.len,i=>`<i class="${i<cur.i+(over?1:0)?'on':''} ${over&&i===cur.i?'hit':''} ${[0,1,3,4,5].includes(i%7)&&i<cur.len-1?'bk':''}"></i>`)}</div><div class="say">${(!q.kn&&WHO(q.t))||(cur.i%2?BOLT:PIP)}<div>${q.kn?`<p class="sci">${q.ch?'Chess thinking':'Science question'}</p>`:(q.ch?'<p class="sci">Chess</p>':'')+`<p>${fmt(a)}</p>`}<p class="ask">${fmt(b)}</p></div></div>${q.v&&(q.show||cur.hint||over)?`<div class="vis">${q.ch?chessVis(q,over):q.v}</div>`:''}</div><div>
+  ${q.tap?'':`<div class="opts ${q.kn?'words':''}">${q.opts.map((o,i)=>`<button class="opt ${over&&o===q.ans?'yes':cur.tried.includes(o)?'no':''}" data-o="${i}" ${over||cur.tried.includes(o)?'disabled':''}>${fmt(o)}</button>`).join('')}</div>`}`;
   if(over)h+=`<div class="note good" id="note"><p><b>${won?(cur.miss?'You got it!':'Yes, captain!'):q.kn?SAY.now:'Here is how it works.'}</b> ${won?'':q.h}</p><p class="ask">${fmt(q.s)}</p><button class="go" data-a="next">${cur.i<cur.len-1?'Keep flying':'Land the shuttle'}</button></div>`;
   else{if(cur.miss)h+=`<div class="note" id="note"><p><b>${q.kn?SAY.guess:SAY.try}</b> ${q.h}</p></div>`;else if(cur.hint)h+=`<div class="note" id="note"><p>${q.h}</p></div>`;
    h+=`<div class="tools"><button data-a="say">Read it to me</button>${cur.hint||q.kn?'':'<button data-a="hint">Show me how</button>'}</div>`}h+='</div></div>'}
- if(cur.stage==='win'){const n=cur.stars,i=TRIP.indexOf(m),nx=TRIP[i+1];say=[m.z?SAY.won:SAY.done,m.z||'Did you know? '+m.f,'♪'+tune()];
-  h=`<h2>${m.z?'You won a golden key!':'Mission complete!'}</h2><p>You played <b>${TITLE[tune()]}</b>.</p><div class="stars big" role="img" aria-label="${n} of 3 stars">${stars(n)}</div>${m.z?`<div class="say">${KIDS[0]}<p>${m.z}</p></div>`:''}<div class="say">${PIP}<p><b>Did you know?</b> ${m.f}</p></div><div class="opts" style="grid-template-columns:1fr">${nx?`<button class="go" data-m="${nx.id}">Fly to ${nx.n}</button>`:'<button class="go" data-a="map">Land at Kennedy Space Center</button>'}</div><div class="tools"><button data-m="${m.id}">Play again with new numbers</button>${nx?'<button data-a="map">Star map</button>':''}</div>`}
+ if(cur.stage==='win'){const n=cur.stars,i=TRIP.indexOf(m),nx=i<0?null:TRIP[i+1];say=[m.g>2?SAY.won:SAY.done,m.z||'Did you know? '+m.f,'♪'+tune()];
+  h=`<h2>${m.g>2?'You won a golden key!':'Mission complete!'}</h2><p>You played <b>${TITLE[tune()]}</b>.</p><div class="stars big" role="img" aria-label="${n} of 3 stars">${stars(n)}</div>${m.z?`<div class="say">${KIDS[0]}<p>${m.z}</p></div>`:''}<div class="say">${PIP}<p><b>Did you know?</b> ${m.f}</p></div><div class="opts" style="grid-template-columns:1fr">${nx?`<button class="go" data-m="${nx.id}">Fly to ${nx.n}</button>`:'<button class="go" data-a="map">'+(m===CHESS?'Back to the star map':'Land at Kennedy Space Center')+'</button>'}</div><div class="tools"><button data-m="${m.id}">Play again with new numbers</button>${nx?'<button data-a="map">Star map</button>':''}</div>`}
  if(cur.stage==='rest'){const t=BREAKS[BRK[cur.leg%10]];const end=m.z&&cur.plan.every(x=>x===cur.id);say=end?[m.z,t]:[t];h=`<h2>${cur.ok} of ${cur.len} on the first try</h2>${end?`<div class="say">${KIDS[0]}<p>${m.z}</p></div>`:''}<div class="say">${[BOLT,BOLT,BOLT,BOLT,PIP,...SEA,KIDS[1],KIDS[2]][BRK[cur.leg%10]]}<p class="ask">${t}</p></div><div class="opts" style="grid-template-columns:1fr"><button class="go" data-a="leg">Back to flying</button></div>`}
  if(cur.stage==='dayend'){const d=day();say=[SAY.day,'Did you know? '+m.f,'♪'+tune()];h=`<h2>Daily practice complete!</h2><p>Now playing: <b>${TITLE[tune()]}</b>.</p><div class="stars big">${stars(3)}</div><div class="say">${PIP}<div><p class="ask">${mins()} minutes, ${d.n} questions, ${d.ok} right on the first try.</p><p><b>Did you know?</b> ${m.f}</p></div></div><div class="opts" style="grid-template-columns:1fr"><button class="go" data-a="map">Back to the star map</button></div><div class="tools"><button data-a="leg">Fly some more</button></div>`}
  $('deck').innerHTML=h;
  if(talk){scrollTo(0,0);speak(say)}
 }
 const note=()=>{const n=$('note');n&&n.scrollIntoView({block:'nearest'})};
-function answer(k){
- const q=cur.q,o=q.opts[k],sk=q.kn?'sci':cur.id,s=mine.st[sk]=mine.st[sk]||[0,0];
+function answer(k,sq){
+ /* touching the piece first, before its new square, is fine */
+ if(sq&&sq===cur.q.frm)return;
+ const q=cur.q,o=sq?(q.tap.includes(sq)?q.ans:sq):q.opts[k],sk=q.ch?'chess':q.kn?'sci':cur.id,s=mine.st[sk]=mine.st[sk]||[0,0];
  if(cur.tried.includes(o)||cur.miss>1||cur.tried.includes(q.ans))return;
- if(!cur.tried.length){const w=o===q.ans?1:0,d=myDay();s[1]++;s[0]+=w;cur.ok+=w;d.n++;d.ok+=w;if(!q.kn)mine.re[cur.id]=[...(mine.re[cur.id]||[]),{t:Date.now(),w}].slice(-10);keep()}
+ if(!cur.tried.length){const w=o===q.ans?1:0,d=myDay();s[1]++;s[0]+=w;cur.ok+=w;d.n++;d.ok+=w;if(!q.kn&&!q.ch)mine.re[cur.id]=[...(mine.re[cur.id]||[]),{t:Date.now(),w}].slice(-10);keep()}
  cur.tried.push(o);
  if(o===q.ans){show();speak([q.kn?'♪yay':'♪'+tune()+step()%8,cur.miss?SAY.got:SAY.yes,q.s])}
  else{cur.miss++;cur.hint=true;show();speak(q.kn?(cur.miss>1?['♪try',SAY.now,q.s]:['♪try',SAY.guess]):cur.miss>1?['♪try',SAY.how,q.h,q.s]:['♪try',SAY.try,q.h])}
@@ -645,7 +728,7 @@ function next(){
 for(const x of['pointerdown','keydown'])document.addEventListener(x,()=>{act=Date.now()});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;act=Date.now();unlock();const d=b.dataset;
- if(d.m){if(document.querySelector('details').open)document.querySelector('details').open=false;start(d.m)}else if(d.o)answer(+d.o);
+ if(d.m){if(document.querySelector('details').open)document.querySelector('details').open=false;start(d.m)}else if(d.o)answer(+d.o);else if(d.sq)answer(0,d.sq);
  else if(d.a==='lesson'){cur.stage='lesson';show(true)}else if(d.a==='ask'){newQ();show(true)}
  else if(d.a==='next')next();else if(d.a==='map'||b.id==='map'){home();scrollTo(0,0)}
  else if(d.a==='say')speak([cur.q.say||cur.q.t],true);else if(d.a==='hint'){cur.hint=true;show();speak([cur.q.h]);note()}
@@ -654,9 +737,6 @@ document.addEventListener('click',e=>{
  else if(b.id==='cont'){const o=day().ms>=save.goal*60000;leg(0);cur.over=o}
  else if(d.a==='leg'){const o=cur.over||cur.stage==='dayend';leg(cur.leg+1);cur.over=o}
  else if(b.id==='fresh')refresh();
- else if(b.id==='hplay')hplay();
- else if(d.pc){hall.i=+d.pc;hall.tune=null;draw()}
- else if(d.h){hall[d.h]=d.h==='sp'?+d.x:d.x;document.querySelectorAll(`[data-h=${d.h}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));if(hall.on){hstop();hplay()}}
  else if(d.k)digit(d.k);
  else if(b.id==='forgot'){ask2();$('sum').focus()}
  else if(d.l==='lock')lock();
@@ -673,6 +753,7 @@ document.addEventListener('click',e=>{
  P.addEventListener('pointerdown',e=>{e.preventDefault();try{e.target.releasePointerCapture(e.pointerId)}catch(x){}on(e.pointerId,at(e))});P.addEventListener('pointermove',e=>{if(e.pointerId in held)on(e.pointerId,at(e))});
  for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerId in held){on(e.pointerId,null);delete held[e.pointerId]}});
  P.addEventListener('keydown',e=>{const b=e.target.closest('button');if(b&&/^( |Enter)$/.test(e.key)&&!e.repeat){e.preventDefault();key(+b.dataset.n)}})}
+$('moves').innerHTML=[['p','1 point. Steps forward and captures slanted.'],['n','3 points. Jumps in an L, even over others.'],['b','3 points. Slides along slanted lines.'],['r','5 points. Slides straight.'],['q','9 points. Slides straight and slanted.'],['k','Priceless. One step any way. Keep him safe!']].map(([x,t])=>`<div>${pc(x.toUpperCase())}<b>${PN[x][0].toUpperCase()+PN[x].slice(1)}</b>${t}</div>`).join('');
 $('heroShip').innerHTML=SHIP;$('crew').innerHTML=CREW.map(([n,k],i)=>`<div>${[...KIDS,OLLIE,DOT,KAI,BOLT,PIP][i]}<b>${n}</b><span>${k}</span></div>`).join('');$('fly').innerHTML=`<div class="ship">${SHIP}</div>`;
 const boot=d=>{if(d&&d.cur&&byId(d.cur.id)){cur=d.cur;show()}else home()};
 boot();lock();
