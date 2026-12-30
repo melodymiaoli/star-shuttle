@@ -1,6 +1,6 @@
 # Captain Felix's star shuttle
 
-A space shuttle math story game covering 1st to 4th grade skills: 16 missions, 624 questions, a timed daily practice and a recorded narrator. It is a plain web page with no build step, no accounts and no tracking.
+A space shuttle math story game covering 1st to 5th grade skills: 20 missions, 960 questions, a timed daily practice and a recorded narrator. It is a plain web page with no build step, no accounts and no tracking.
 
 ## Play
 
@@ -15,6 +15,10 @@ After the first visit has finished downloading, it works without internet.
 
 Progress stays on the device. To move it, open "For grown-ups" at the bottom of the star map, copy the progress code and add it on the other device.
 
+## Parent lock and refresh
+
+"For grown-ups" opens with a 4-digit PIN that you choose the first time. It is a child lock kept on the device, not strong security. Refresh, at the top of the star map, checks for a new version of the game.
+
 ## Files
 
 - `index.html`: the whole game. Stories are in the `M` list, question makers in `G`.
@@ -23,4 +27,4 @@ Progress stays on the device. To move it, open "For grown-ups" at the bottom of 
 
 ## Credits
 
-Narration made with the Kokoro text-to-speech model (Apache 2.0). Fonts: Baloo 2 and Lexend (SIL Open Font License, see `fonts/`).
+Piano sounds rendered with the FluidR3 GM soundfont (MIT). Tunes: Beethoven, Ode to Joy, and Petzold, Minuet in G (public domain). Narration made with the Kokoro text-to-speech model (Apache 2.0). Fonts: Baloo 2 and Lexend (SIL Open Font License, see `fonts/`).
