@@ -1,0 +1,26 @@
+# Captain Felix's star shuttle
+
+A space shuttle math story game covering 1st to 4th grade skills: 16 missions, 480 questions, a timed daily practice and a recorded narrator. It is a plain web page with no build step, no accounts and no tracking.
+
+## Play
+
+Open the GitHub Pages address, then add it to your Home Screen:
+
+- iPhone and iPad: in Safari, tap Share, then Add to Home Screen.
+- Android: in Chrome, open the menu, then Add to Home screen.
+
+After the first visit has finished downloading, it works without internet.
+
+## Progress
+
+Progress stays on the device. To move it, open "For grown-ups" at the bottom of the star map, copy the progress code and add it on the other device.
+
+## Files
+
+- `index.html`: the whole game. Stories are in the `M` list, question makers in `G`.
+- `voice/`: recorded lines, one `.mp3` per mission with a `.json` index of byte ranges. If you change a story, its line falls back to the device's own voice until it is re-recorded.
+- `sw.js`: offline support. `manifest.webmanifest` and `icons/`: Home Screen app.
+
+## Credits
+
+Narration made with the Kokoro text-to-speech model (Apache 2.0). Fonts: Baloo 2 and Lexend (SIL Open Font License, see `fonts/`).
