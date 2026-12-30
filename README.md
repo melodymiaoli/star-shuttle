@@ -1,6 +1,6 @@
 # Captain Felix's star shuttle
 
-A space shuttle math story game covering 1st to 4th grade skills: 16 missions, 480 questions, a timed daily practice and a recorded narrator. It is a plain web page with no build step, no accounts and no tracking.
+A space shuttle math story game covering 1st to 4th grade skills: 16 missions, 624 questions, a timed daily practice and a recorded narrator. It is a plain web page with no build step, no accounts and no tracking.
 
 ## Play
 
