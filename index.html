@@ -356,7 +356,9 @@ return e[m.x]()};
 /* Each device writes only its own record (mine). What the game shows (save) is all records added together,
    so two devices never overwrite each other. A reset raises the epoch e, and older records stop counting. */
 const KEY='star-shuttle-v2';
-const fresh=(e=0)=>({e,done:{},st:{},re:{},at:{},days:{},goal:20,from:1,set:0});
+const fresh=(e=0)=>({e,done:{},st:{},re:{},at:{},days:{},goal:20,from:3,set:0});
+/* the game starts at Grade 3; a starting grade saved before this moment no longer counts */
+const CUT=1798647439512;
 let dev=Math.random().toString(36).slice(2,12),mine=fresh(),others={},save=fresh(),cur=null,snd=true;
 const load=()=>{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&v.mine){dev=v.dev;mine={...fresh(),...v.mine};others=v.others||{};snd=v.snd!==false}return!!v};
 try{if(!load()){const o=JSON.parse(localStorage.getItem('star-shuttle-v1')||'null');if(o){
@@ -373,7 +375,7 @@ function merge(){
   for(const k in d.at)m.at[k]=(m.at[k]||0)+num(d.at[k]);
   for(const k in d.re)m.re[k]=[...(m.re[k]||[]),...d.re[k]];
   for(const k in d.days){const a=m.days[k]=m.days[k]||{ms:0,n:0,ok:0};for(const f of['ms','n','ok'])a[f]+=num(d.days[k][f])}
-  if(num(d.set)>=m.set){m.set=num(d.set);m.goal=num(d.goal)||20;m.from=num(d.from)||1}}
+  if(num(d.set)>=m.set){m.set=num(d.set);m.goal=num(d.goal)||20;m.from=m.set>=CUT&&num(d.from)||3}}
  for(const k in m.re)m.re[k]=m.re[k].sort((a,b)=>a.t-b.t).slice(-10).map(x=>x.w);
  for(const d of all)if(d.pin&&typeof d.pin.h==='string'&&(!m.pin||num(d.pin.t)>num(m.pin.t)))m.pin={h:d.pin.h,t:num(d.pin.t)};
  save=m}
@@ -387,7 +389,7 @@ const decode=t=>{const m=/SHUTTLE1\.([A-Za-z0-9+/=]+)/.exec(t.replace(/\s/g,''))
  for(const k in o){const d=o[k];if(!/^[a-z0-9]{1,20}$/.test(k)||!d||typeof d!=='object')return null;const c=fresh(num(d.e));
   for(const id of M.map(m=>m.id)){if(d.done&&d.done[id])c.done[id]=Math.min(3,num(d.done[id]));if(d.at&&d.at[id])c.at[id]=num(d.at[id]);if(d.st&&Array.isArray(d.st[id]))c.st[id]=[num(d.st[id][0]),num(d.st[id][1])];if(d.re&&Array.isArray(d.re[id]))c.re[id]=d.re[id].slice(-10).map(x=>({t:num(x.t),w:x.w?1:0}))}
   for(const y in d.days||{})if(/^\d{4}-\d\d-\d\d$/.test(y))c.days[y]={ms:num(d.days[y].ms),n:num(d.days[y].n),ok:num(d.days[y].ok)};
-  c.goal=[10,15,20,30].includes(d.goal)?d.goal:20;c.from=[1,2,3,4,5].includes(d.from)?d.from:1;c.set=num(d.set);out[k]=c}return out}catch(e){return null}};
+  c.goal=[10,15,20,30].includes(d.goal)?d.goal:20;c.from=[1,2,3,4,5].includes(d.from)?d.from:3;c.set=num(d.set);out[k]=c}return out}catch(e){return null}};
 /* keep whichever copy of a record has more play in it */
 const amount=d=>num(d.e)*1e6+Object.values(d.days).reduce((a,x)=>a+num(x.ms),0)+Object.values(d.at).reduce((a,x)=>a+num(x),0);
 function addCode(t){const o=decode(t);if(!o)return'That code did not work. Copy the whole code, starting with SHUTTLE1.';
@@ -454,7 +456,7 @@ const ask2=()=>{const a=113+Math.floor(Math.random()*780),b=23+Math.floor(Math.r
 /* ---------- screens ---------- */
 const fmt=t=>t.replace(/(\d+)\/(\d+)/g,'<span class="fr" role="img" aria-label="$1 over $2"><b>$1</b><b>$2</b></span>');
 const fill=(t,p)=>t.replace(/\{(\w)\}/g,(_,k)=>p[k]);
-const nextUp=()=>M.find(m=>!save.done[m.id])||M[0];
+const nextUp=()=>M.find(m=>m.g>=save.from&&!save.done[m.id])||M.find(m=>!save.done[m.id])||M.find(m=>m.g===save.from);
 const today=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.toLocaleDateString('en-CA')};
 const day=()=>save.days[today()]||{ms:0,n:0,ok:0};
 const myDay=()=>mine.days[today()]=mine.days[today()]||{ms:0,n:0,ok:0};
@@ -474,7 +476,7 @@ function home(){
  const g=save.goal,mm=mins();$('cont').textContent=mm>=g?'Done for today! Fly some more':day().ms>30000?`Keep going: ${mm} of ${g} minutes`:`Start today's ${g} minutes`;
  $('week').innerHTML=[6,5,4,3,2,1,0].map(o=>{const d=new Date();d.setDate(d.getDate()-o);const v=Math.floor(((save.days[today(o)]||{}).ms||0)/60000);return`<span><i class="${v>=g?'on':''}">${v||''}</i>${d.toLocaleDateString('en-US',{weekday:'short'})}</span>`}).join('');$('week').setAttribute('aria-label','Minutes practiced in the last 7 days');
  const seg=(id,a,v,f)=>$(id).innerHTML=a.map(x=>`<button data-set="${id}" data-v="${x}" aria-pressed="${x===v}">${f(x)}</button>`).join('');seg('goal',[10,15,20,30],g,x=>x+' minutes');seg('from',[1,2,3,4,5],save.from,x=>'Grade '+x);
- $('grades').innerHTML=[1,2,3,4,5].map(g=>`<section class="grade"><h2>Grade ${g}</h2><p>${GR[g]}</p><div class="stops">${M.filter(m=>m.g===g).map(m=>`<button class="stop ${m===nx?'next':''}" data-m="${m.id}"><svg viewBox="0 0 140 140" aria-hidden="true">${world(m)}</svg><b>${m.n}</b><span>${m.k}</span><div class="stars" role="img" aria-label="${save.done[m.id]||0} of 3 stars">${stars(save.done[m.id]||0)}</div></button>`).join('')}</div></section>`).join('');
+ $('grades').innerHTML=[1,2,3,4,5].sort((a,b)=>(a<save.from)-(b<save.from)||a-b).map(g=>`<section class="grade"><h2>Grade ${g}</h2><p>${GR[g]}</p><div class="stops">${M.filter(m=>m.g===g).map(m=>`<button class="stop ${m===nx?'next':''}" data-m="${m.id}"><svg viewBox="0 0 140 140" aria-hidden="true">${world(m)}</svg><b>${m.n}</b><span>${m.k}</span><div class="stars" role="img" aria-label="${save.done[m.id]||0} of 3 stars">${stars(save.done[m.id]||0)}</div></button>`).join('')}</div></section>`).join('');
  $('prog').innerHTML=M.map(m=>{const s=save.st[m.id],p=s?Math.round(s[0]/s[1]*100):0;return`<div class="row"><span>Grade ${m.g}: ${m.k}</span><i><u style="width:${p}%"></u></i><span>${s?p+'%':'Not yet'}</span></div>`}).join('');
 }
 function start(id){cur={mode:'mission',id,stage:'intro',i:0,len:LEN,q:null,miss:0,tried:[],hint:false,ok:0};show(true)}
